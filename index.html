@@ -1,1 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f1">
+  <title>Feliz Natal, Dudu!</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="page-header">
+    <p class="eyebrow">uma surpresa de Natal</p>
+    <h1>Feliz Natal, Dudu!</h1>
+    <p class="subtitle">Para o meu amor.</p>
+    <p class="intro">Feito pensando em você...</p>
+  </header>
+
+  <main>
+    <section class="tree-section">
+      <p class="instruction">Toque nas bolinhas e nas luzinhas ♡</p>
+
+      <div class="tree-wrap">
+        <div class="tree-canvas" id="treeCanvas">
+
+          <div class="tree-star" aria-label="Estrela dourada">★</div>
+
+          <div class="foliage">
+            <div class="tree-layer layer-one"></div>
+            <div class="tree-layer layer-two"></div>
+            <div class="tree-layer layer-three"></div>
+            <div class="tree-layer layer-four"></div>
+          </div>
+
+          <!-- Pisca-piscas -->
+          <div class="light-string string-one">
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+          </div>
+
+          <div class="light-string string-two">
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+          </div>
+
+          <div class="light-string string-three">
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+            <button class="light" aria-label="Luz vermelha, amarela, azul, verde e roxa"></button>
+          </div>
+
+          <!-- 11 enfeites -->
+          <div class="ornaments">
+            <button class="ornament ornament-1" data-memory="0" aria-label="Lembrança 1"></button>
+            <button class="ornament ornament-2" data-memory="1" aria-label="Lembrança 2"></button>
+            <button class="ornament ornament-3" data-memory="2" aria-label="Lembrança 3"></button>
+            <button class="ornament ornament-4" data-memory="3" aria-label="Lembrança 4"></button>
+            <button class="ornament ornament-5" data-memory="4" aria-label="Lembrança 5"></button>
+            <button class="ornament ornament-6" data-memory="5" aria-label="Lembrança 6"></button>
+            <button class="ornament ornament-7" data-memory="6" aria-label="Lembrança 7"></button>
+            <button class="ornament ornament-8" data-memory="7" aria-label="Lembrança 8"></button>
+            <button class="ornament ornament-9" data-memory="8" aria-label="Lembrança 9"></button>
+            <button class="ornament ornament-10" data-memory="9" aria-label="Lembrança 10"></button>
+            <button class="ornament ornament-11" data-memory="10" aria-label="Lembrança 11"></button>
+          </div>
+
+          <div class="tree-trunk"></div>
+        </div>
+      </div>
+
+      <p class="tree-caption">Cada detalhe foi escolhido com carinho ♡</p>
+    </section>
+
+    <section class="gifts-section">
+      <h2>Mais algumas surpresas...</h2>
+      <p class="gift-instruction">Escolha um presentinho para abrir!</p>
+
+      <div class="gifts-container">
+
+        <button class="gift gift-yellow" data-gift="0">
+          <span class="gift-bow"></span>
+          <span class="gift-lid"></span>
+          <span class="gift-box"></span>
+          <span class="gift-label">Uma cartinha ♡</span>
+        </button>
+
+        <button class="gift gift-pink" data-gift="1">
+          <span class="gift-bow"></span>
+          <span class="gift-lid"></span>
+          <span class="gift-box"></span>
+          <span class="gift-label">Uma surpresa</span>
+        </button>
+
+        <button class="gift gift-green" data-gift="2">
+          <span class="gift-bow"></span>
+          <span class="gift-lid"></span>
+          <span class="gift-box"></span>
+          <span class="gift-label">Mais uma...</span>
+        </button>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Feito com carinho, especialmente para você. ♡
+  </footer>
+
+  <!-- Janela de mensagens -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-modal" id="closeModal" aria-label="Fechar janela">×</button>
+      <h2 id="modalTitle"></h2>
+      <div id="modalText"></div>
+    </div>
+  </div>
+
+</body>
+</html>
