@@ -81,7 +81,7 @@ h1 {
   isolation: isolate;
 }
 
-/* Árvore */
+/* ÁRVORE */
 
 .foliage {
   position: absolute;
@@ -137,7 +137,7 @@ h1 {
   transform: translateX(-50%);
 }
 
-/* Estrela na ponta */
+/* ESTRELA */
 
 .tree-star {
   position: absolute;
@@ -152,25 +152,35 @@ h1 {
   pointer-events: none;
 }
 
-/* Fios contínuos do pisca-pisca */
+/* FIOS DOS PISCA-PISCAS */
 
 .light-string {
   position: absolute;
   z-index: 4;
   left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  border-top: 2px solid #d7bd83;
-  border-radius: 50%;
+  display: block;
+  padding: 0;
+  border: none;
   transform: translateX(-50%);
-  padding: 0 5px;
+  pointer-events: none;
+}
+
+.light-string::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 30px;
+  border-top: 2px solid #d8c18f;
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
 }
 
 .string-one {
   top: 31%;
   width: 39%;
-  height: 38px;
+  height: 42px;
   transform: translateX(-50%) rotate(5deg);
 }
 
@@ -188,32 +198,96 @@ h1 {
   transform: translateX(-50%) rotate(3deg);
 }
 
+/* LÂMPADAS */
+
 .light {
-  position: relative;
+  position: absolute;
   z-index: 5;
-  flex: 0 0 13px;
   width: 13px;
   height: 17px;
-  margin-top: 11px;
+  margin: 0;
   border: 1px solid #ffffff99;
   border-radius: 50% 50% 45% 45%;
-  background: #f1c95e;
-  box-shadow: 0 0 9px #f1c95eaa;
+  background: #e85b61;
+  box-shadow: 0 0 10px #e85b61aa;
   cursor: pointer;
+  pointer-events: auto;
   animation: blink 1.5s infinite alternate;
   transition: background-color 0.2s, box-shadow 0.2s;
 }
 
-.light:nth-child(2n) {
-  animation-delay: 0.45s;
+.string-one .light:nth-child(1) {
+  left: 10%;
+  top: 19px;
 }
 
-.light:nth-child(3n) {
-  animation-delay: 0.8s;
+.string-one .light:nth-child(2) {
+  left: 36%;
+  top: 6px;
+}
+
+.string-one .light:nth-child(3) {
+  left: 64%;
+  top: 6px;
+}
+
+.string-one .light:nth-child(4) {
+  left: 90%;
+  top: 19px;
+}
+
+.string-two .light:nth-child(1) {
+  left: 8%;
+  top: 20px;
+}
+
+.string-two .light:nth-child(2) {
+  left: 29%;
+  top: 7px;
+}
+
+.string-two .light:nth-child(3) {
+  left: 50%;
+  top: 3px;
+}
+
+.string-two .light:nth-child(4) {
+  left: 71%;
+  top: 7px;
+}
+
+.string-two .light:nth-child(5) {
+  left: 92%;
+  top: 20px;
+}
+
+.string-three .light:nth-child(1) {
+  left: 8%;
+  top: 20px;
+}
+
+.string-three .light:nth-child(2) {
+  left: 29%;
+  top: 7px;
+}
+
+.string-three .light:nth-child(3) {
+  left: 50%;
+  top: 3px;
+}
+
+.string-three .light:nth-child(4) {
+  left: 71%;
+  top: 7px;
+}
+
+.string-three .light:nth-child(5) {
+  left: 92%;
+  top: 20px;
 }
 
 .light:hover {
-  transform: scale(1.2);
+  filter: brightness(1.2);
 }
 
 @keyframes blink {
@@ -221,13 +295,14 @@ h1 {
     opacity: 0.65;
     filter: brightness(0.9);
   }
+
   to {
     opacity: 1;
     filter: brightness(1.25);
   }
 }
 
-/* Bolinhas clicáveis */
+/* BOLINHAS DE NATAL */
 
 .ornaments {
   position: absolute;
@@ -238,97 +313,165 @@ h1 {
 
 .ornament {
   position: absolute;
-  width: 25px;
-  height: 25px;
-  border: 2px solid #ffffffb5;
+  width: 27px;
+  height: 27px;
+  border: 1.5px solid #fff4df;
   border-radius: 50%;
   cursor: pointer;
   pointer-events: auto;
+
+  background-image:
+    radial-gradient(
+      ellipse at 32% 25%,
+      #ffffffd9 0%,
+      #ffffff65 9%,
+      transparent 24%
+    ),
+    linear-gradient(
+      135deg,
+      var(--bauble-light),
+      var(--bauble-color) 55%,
+      var(--bauble-dark)
+    );
+
   box-shadow:
-    inset -3px -4px 5px #00000020,
+    inset -4px -5px 7px #00000020,
+    inset 2px 2px 5px #ffffff65,
     0 2px 5px #33452b35;
-  transition: transform 0.2s;
+
+  transition: transform 0.2s, filter 0.2s;
 }
+
+/* Capinha dourada e pequeno ganchinho */
+
+.ornament::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 7px;
+  left: 50%;
+  top: -6px;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 1px 1px;
+
+  background: linear-gradient(
+    90deg,
+    #b99045,
+    #f5dda0,
+    #c49b50
+  );
+
+  box-shadow: 0 -4px 0 -2px #d7b66f;
+}
+
+/* Reflexo da superfície */
 
 .ornament::after {
   content: "";
   position: absolute;
   width: 6px;
-  height: 5px;
-  top: 2px;
+  height: 9px;
   left: 5px;
+  top: 5px;
   border-radius: 50%;
   background: #ffffffa8;
+  transform: rotate(30deg);
+  box-shadow: 3px 3px 0 -2px #ffffff65;
 }
 
 .ornament:hover {
-  transform: scale(1.2);
+  transform: scale(1.13);
+  filter: brightness(1.08);
 }
+
+/* CORES DOS ENFEITES */
+
+.ornament-1,
+.ornament-4,
+.ornament-9 {
+  --bauble-light: #f5b9bd;
+  --bauble-color: #d98d91;
+  --bauble-dark: #a95568;
+}
+
+.ornament-2,
+.ornament-5,
+.ornament-8,
+.ornament-11 {
+  --bauble-light: #f8e2a8;
+  --bauble-color: #e4bd68;
+  --bauble-dark: #b58a3e;
+}
+
+.ornament-3,
+.ornament-6,
+.ornament-10 {
+  --bauble-light: #c9def2;
+  --bauble-color: #88a9d0;
+  --bauble-dark: #526f9d;
+}
+
+.ornament-7 {
+  --bauble-light: #e7c9e8;
+  --bauble-color: #b68bbd;
+  --bauble-dark: #805b8c;
+}
+
+/* POSIÇÃO DAS 11 BOLINHAS */
 
 .ornament-1 {
   top: 19%;
   left: calc(50% - 12px);
-  background: #d98d91;
 }
 
 .ornament-2 {
   top: 30%;
   left: 38%;
-  background: #e9c66f;
 }
 
 .ornament-3 {
   top: 32%;
   left: 60%;
-  background: #a9b8d8;
 }
 
 .ornament-4 {
   top: 43%;
   left: 29%;
-  background: #d98d91;
 }
 
 .ornament-5 {
   top: 44%;
   left: 68%;
-  background: #e9c66f;
 }
 
 .ornament-6 {
   top: 55%;
   left: 39%;
-  background: #a9b8d8;
 }
 
 .ornament-7 {
   top: 57%;
   left: 59%;
-  background: #d5a5bd;
 }
 
 .ornament-8 {
   top: 69%;
   left: 23%;
-  background: #e9c66f;
 }
 
 .ornament-9 {
   top: 70%;
   left: 73%;
-  background: #d98d91;
 }
 
 .ornament-10 {
   top: 79%;
   left: 39%;
-  background: #a9b8d8;
 }
 
 .ornament-11 {
   top: 80%;
   left: 60%;
-  background: #e9c66f;
 }
 
 .tree-caption {
@@ -337,7 +480,7 @@ h1 {
   font-size: 0.9rem;
 }
 
-/* Presentes */
+/* PRESENTES */
 
 .gifts-section {
   padding: 22px 16px 55px;
@@ -418,7 +561,7 @@ h1 {
   background: var(--ribbon-color);
 }
 
-/* Laços com duas voltinhas e nó */
+/* LAÇOS */
 
 .gift-bow {
   position: absolute;
@@ -481,7 +624,7 @@ h1 {
   --ribbon-color: #fff5e9;
 }
 
-/* Rodapé */
+/* RODAPÉ */
 
 footer {
   padding: 20px 12px 30px;
@@ -489,7 +632,7 @@ footer {
   font-size: 0.85rem;
 }
 
-/* Janela flutuante */
+/* JANELA FLUTUANTE */
 
 .modal {
   position: fixed;
@@ -528,6 +671,7 @@ footer {
     opacity: 0;
     transform: translateY(15px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -571,6 +715,8 @@ footer {
   margin: 0 auto 18px;
 }
 
+/* RESPONSIVIDADE */
+
 @media (max-width: 420px) {
   .page-header {
     padding-top: 35px;
@@ -587,7 +733,6 @@ footer {
   }
 
   .light {
-    flex-basis: 11px;
     width: 11px;
     height: 15px;
   }
